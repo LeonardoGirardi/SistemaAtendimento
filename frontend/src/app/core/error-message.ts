@@ -2,7 +2,10 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ApiError } from './models';
 
 /** Turns an API error body into one line fit for a user. */
-export function errorMessage(error: unknown, fallback = 'Algo deu errado. Tente novamente.'): string {
+export function errorMessage(
+  error: unknown,
+  fallback = 'Algo deu errado. Tente novamente.',
+): string {
   if (!(error instanceof HttpErrorResponse)) {
     return fallback;
   }

@@ -18,7 +18,14 @@ import { errorMessage } from '../../core/error-message';
     <form class="card form" (ngSubmit)="submit()">
       <div class="field">
         <label for="subject">Assunto</label>
-        <input id="subject" name="subject" [(ngModel)]="subject" minlength="5" maxlength="150" required />
+        <input
+          id="subject"
+          name="subject"
+          [(ngModel)]="subject"
+          minlength="5"
+          maxlength="150"
+          required
+        />
         <span class="muted">Entre 5 e 150 caracteres.</span>
       </div>
 
@@ -38,7 +45,11 @@ import { errorMessage } from '../../core/error-message';
       <div class="actions">
         <button class="btn btn-secondary" type="button" (click)="cancel()">Cancelar</button>
         <button class="btn btn-primary" type="submit" [disabled]="loading()">
-          @if (loading()) { <span class="spinner"></span> } @else { Criar ticket }
+          @if (loading()) {
+            <span class="spinner"></span>
+          } @else {
+            Criar ticket
+          }
         </button>
       </div>
     </form>

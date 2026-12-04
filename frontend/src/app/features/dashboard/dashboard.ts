@@ -14,7 +14,11 @@ import { Ticket, TICKET_STATUS_LABEL, TicketStatus } from '../../core/models';
       <div>
         <h1>Olá, {{ auth.user()?.username }}</h1>
         <p class="muted">
-          {{ auth.isAdmin() ? 'Visão geral de todos os tickets.' : 'Acompanhe seus tickets de suporte.' }}
+          {{
+            auth.isAdmin()
+              ? 'Visão geral de todos os tickets.'
+              : 'Acompanhe seus tickets de suporte.'
+          }}
         </p>
       </div>
       @if (!auth.isAdmin()) {

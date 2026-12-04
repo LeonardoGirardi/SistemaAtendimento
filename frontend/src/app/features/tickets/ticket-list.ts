@@ -29,7 +29,12 @@ type Tab = 'ALL' | 'ACTIVE' | 'DONE';
     </header>
 
     <div class="tabs">
-      <button class="tab" [class.active]="tab() === 'ACTIVE'" type="button" (click)="setTab('ACTIVE')">
+      <button
+        class="tab"
+        [class.active]="tab() === 'ACTIVE'"
+        type="button"
+        (click)="setTab('ACTIVE')"
+      >
         Em aberto
       </button>
       <button class="tab" [class.active]="tab() === 'DONE'" type="button" (click)="setTab('DONE')">
@@ -56,9 +61,13 @@ type Tab = 'ALL' | 'ACTIVE' | 'DONE';
               <strong>{{ t.subject }}</strong>
               <span class="desc muted">{{ t.description }}</span>
               <span class="muted">
-                @if (auth.isAdmin()) { {{ t.createdByUsername }} · }
+                @if (auth.isAdmin()) {
+                  {{ t.createdByUsername }} ·
+                }
                 {{ t.createdAt | date: 'dd/MM/yyyy HH:mm' }}
-                @if (t.supportUsername) { · atendente: {{ t.supportUsername }} }
+                @if (t.supportUsername) {
+                  · atendente: {{ t.supportUsername }}
+                }
               </span>
             </a>
             <span class="badge" [class]="'badge-' + t.status">{{ label(t.status) }}</span>

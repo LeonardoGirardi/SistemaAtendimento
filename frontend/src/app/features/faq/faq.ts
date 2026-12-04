@@ -12,7 +12,11 @@ import { errorMessage } from '../../core/error-message';
   template: `
     <h1>Perguntas frequentes</h1>
     <p class="muted">
-      {{ auth.isAdmin() ? 'Publique respostas para dúvidas comuns.' : 'Talvez sua dúvida já esteja aqui.' }}
+      {{
+        auth.isAdmin()
+          ? 'Publique respostas para dúvidas comuns.'
+          : 'Talvez sua dúvida já esteja aqui.'
+      }}
     </p>
 
     @if (error()) {
@@ -24,15 +28,37 @@ import { errorMessage } from '../../core/error-message';
         <h2>Nova pergunta</h2>
         <div class="field">
           <label for="question">Pergunta</label>
-          <input id="question" name="question" [(ngModel)]="question" minlength="5" maxlength="300" required />
+          <input
+            id="question"
+            name="question"
+            [(ngModel)]="question"
+            minlength="5"
+            maxlength="300"
+            required
+          />
         </div>
         <div class="field">
           <label for="answer">Resposta</label>
-          <textarea id="answer" name="answer" [(ngModel)]="answer" minlength="5" maxlength="5000" required></textarea>
+          <textarea
+            id="answer"
+            name="answer"
+            [(ngModel)]="answer"
+            minlength="5"
+            maxlength="5000"
+            required
+          ></textarea>
         </div>
         <div class="actions">
-          <button class="btn btn-primary" type="submit" [disabled]="saving() || !question.trim() || !answer.trim()">
-            @if (saving()) { <span class="spinner"></span> } @else { Publicar }
+          <button
+            class="btn btn-primary"
+            type="submit"
+            [disabled]="saving() || !question.trim() || !answer.trim()"
+          >
+            @if (saving()) {
+              <span class="spinner"></span>
+            } @else {
+              Publicar
+            }
           </button>
         </div>
       </form>

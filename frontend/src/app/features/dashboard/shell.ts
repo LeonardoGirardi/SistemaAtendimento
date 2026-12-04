@@ -21,7 +21,11 @@ import { AuthService } from '../../core/auth.service';
         </div>
 
         <nav>
-          <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <a
+            routerLink="/dashboard"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
             Painel
           </a>
           <a routerLink="/tickets" routerLinkActive="active">Tickets</a>
@@ -39,7 +43,9 @@ import { AuthService } from '../../core/auth.service';
             <strong>{{ auth.user()?.username }}</strong>
             <span class="role">{{ auth.isAdmin() ? 'Atendente' : 'Cliente' }}</span>
           </div>
-          <button class="btn btn-sm btn-ghost logout" type="button" (click)="auth.logout()">Sair</button>
+          <button class="btn btn-sm btn-ghost logout" type="button" (click)="auth.logout()">
+            Sair
+          </button>
         </div>
       </aside>
 

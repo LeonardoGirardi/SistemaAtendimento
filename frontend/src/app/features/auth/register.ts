@@ -43,7 +43,11 @@ import { errorMessage } from '../../core/error-message';
         </div>
 
         <button class="btn btn-primary" type="submit" [disabled]="loading()">
-          @if (loading()) { <span class="spinner"></span> } @else { Cadastrar }
+          @if (loading()) {
+            <span class="spinner"></span>
+          } @else {
+            Cadastrar
+          }
         </button>
 
         <p class="muted signup">Já tem conta? <a routerLink="/login">Entrar</a></p>

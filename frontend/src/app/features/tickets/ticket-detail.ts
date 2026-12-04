@@ -35,18 +35,27 @@ import { errorMessage } from '../../core/error-message';
           <p class="muted">
             Aberto por {{ ticket()!.createdByUsername }} em
             {{ ticket()!.createdAt | date: 'dd/MM/yyyy HH:mm' }}
-            @if (ticket()!.supportUsername) { · atendente: {{ ticket()!.supportUsername }} }
+            @if (ticket()!.supportUsername) {
+              · atendente: {{ ticket()!.supportUsername }}
+            }
           </p>
           <p class="description">{{ ticket()!.description }}</p>
         </div>
 
         <div class="head-side">
-          <span class="badge" [class]="'badge-' + ticket()!.status">{{ label(ticket()!.status) }}</span>
+          <span class="badge" [class]="'badge-' + ticket()!.status">{{
+            label(ticket()!.status)
+          }}</span>
 
           @if (auth.isAdmin()) {
             <div class="field status-field">
               <label for="status">Alterar status</label>
-              <select id="status" [ngModel]="ticket()!.status" (ngModelChange)="changeStatus($event)" name="status">
+              <select
+                id="status"
+                [ngModel]="ticket()!.status"
+                (ngModelChange)="changeStatus($event)"
+                name="status"
+              >
                 @for (s of statuses; track s) {
                   <option [value]="s">{{ label(s) }}</option>
                 }
@@ -97,7 +106,11 @@ import { errorMessage } from '../../core/error-message';
               required
             ></textarea>
             <button class="btn btn-primary" type="submit" [disabled]="sending() || !draft.trim()">
-              @if (sending()) { <span class="spinner"></span> } @else { Enviar }
+              @if (sending()) {
+                <span class="spinner"></span>
+              } @else {
+                Enviar
+              }
             </button>
           </form>
         }
@@ -119,7 +132,9 @@ import { errorMessage } from '../../core/error-message';
                     {{ a.createdAt | date: 'dd/MM/yyyy HH:mm' }}
                   </span>
                 </div>
-                <button class="btn btn-sm btn-secondary" type="button" (click)="download(a)">Baixar</button>
+                <button class="btn btn-sm btn-secondary" type="button" (click)="download(a)">
+                  Baixar
+                </button>
               </li>
             }
           </ul>

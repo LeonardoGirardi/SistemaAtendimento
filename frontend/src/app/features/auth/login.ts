@@ -19,7 +19,13 @@ import { errorMessage } from '../../core/error-message';
 
         <div class="field">
           <label for="username">Usuário</label>
-          <input id="username" name="username" [(ngModel)]="username" autocomplete="username" required />
+          <input
+            id="username"
+            name="username"
+            [(ngModel)]="username"
+            autocomplete="username"
+            required
+          />
         </div>
 
         <div class="field">
@@ -34,13 +40,19 @@ import { errorMessage } from '../../core/error-message';
           />
         </div>
 
-        <button class="btn btn-primary" type="submit" [disabled]="loading() || !username || !password">
-          @if (loading()) { <span class="spinner"></span> } @else { Entrar }
+        <button
+          class="btn btn-primary"
+          type="submit"
+          [disabled]="loading() || !username || !password"
+        >
+          @if (loading()) {
+            <span class="spinner"></span>
+          } @else {
+            Entrar
+          }
         </button>
 
-        <p class="muted signup">
-          Não tem conta? <a routerLink="/register">Cadastre-se</a>
-        </p>
+        <p class="muted signup">Não tem conta? <a routerLink="/register">Cadastre-se</a></p>
       </form>
     </div>
   `,

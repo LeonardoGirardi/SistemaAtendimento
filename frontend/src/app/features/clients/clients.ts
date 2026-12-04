@@ -34,7 +34,9 @@ import { errorMessage } from '../../core/error-message';
           <tbody>
             @for (c of clients(); track c.id) {
               <tr>
-                <td><strong>{{ c.username }}</strong></td>
+                <td>
+                  <strong>{{ c.username }}</strong>
+                </td>
                 <td>{{ c.email }}</td>
                 <td>
                   <span class="badge" [class]="c.active ? 'badge-CLOSED' : 'badge-CANCELLED'">
