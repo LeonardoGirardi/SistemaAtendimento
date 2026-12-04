@@ -1,0 +1,254 @@
+/* ===========================================================================
+   Helpdesk design tokens.
+
+   The navy and orange are carried over from the JavaFX stylesheets
+   (#010d40 and #e1630f in login.css / menu.css), so v2 reads as the same
+   product rather than an unrelated rewrite.
+   ========================================================================= */
+
+:root {
+  --navy-900: #010d40;
+  --navy-800: #0a1a52;
+  --navy-700: #16265f;
+  --navy-100: #e8ebf5;
+
+  --orange-600: #d15400;
+  --orange-500: #e1630f;
+  --orange-400: #f0802f;
+
+  --grey-050: #f7f8fa;
+  --grey-100: #eeeeee;
+  --grey-200: #dddddd;
+  --grey-400: #aaaaaa;
+  --grey-600: #666666;
+  --grey-800: #333333;
+
+  --green-600: #2e7d32;
+  --amber-600: #b26a00;
+  --red-600: #c62828;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow-sm: 0 1px 2px rgb(1 13 64 / 8%);
+  --shadow-md: 0 4px 16px rgb(1 13 64 / 10%);
+
+  --font: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--grey-050);
+  color: var(--grey-800);
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--navy-900);
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+}
+
+a {
+  color: var(--orange-600);
+}
+
+/* --------------------------------------------------------------- buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.btn-primary {
+  background: var(--orange-500);
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    background: var(--orange-600);
+  }
+}
+
+.btn-secondary {
+  background: #fff;
+  border-color: var(--grey-200);
+  color: var(--navy-900);
+
+  &:hover:not(:disabled) {
+    border-color: var(--grey-400);
+  }
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--navy-900);
+
+  &:hover:not(:disabled) {
+    background: var(--navy-100);
+  }
+}
+
+.btn-sm {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+/* ----------------------------------------------------------------- forms */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--grey-600);
+}
+
+input,
+textarea,
+select {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  background: #fff;
+  color: var(--grey-800);
+
+  &:focus {
+    outline: 2px solid var(--orange-400);
+    outline-offset: -1px;
+    border-color: var(--orange-400);
+  }
+}
+
+textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+/* ----------------------------------------------------------------- cards */
+
+.card {
+  background: #fff;
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 1.25rem;
+}
+
+/* ---------------------------------------------------------------- badges */
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.badge-OPEN {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.badge-IN_PROGRESS {
+  background: #fff4e0;
+  color: var(--amber-600);
+}
+
+.badge-CLOSED {
+  background: #e8f5e9;
+  color: var(--green-600);
+}
+
+.badge-CANCELLED {
+  background: #fdecea;
+  color: var(--red-600);
+}
+
+/* --------------------------------------------------------------- notices */
+
+.alert {
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.alert-error {
+  background: #fdecea;
+  color: var(--red-600);
+  border: 1px solid #f5c6c2;
+}
+
+.alert-success {
+  background: #e8f5e9;
+  color: var(--green-600);
+  border: 1px solid #c3e6c4;
+}
+
+.alert-info {
+  background: var(--navy-100);
+  color: var(--navy-900);
+  border: 1px solid #cfd6ea;
+}
+
+/* --------------------------------------------------------------- utility */
+
+.muted {
+  color: var(--grey-600);
+  font-size: 0.85rem;
+}
+
+.empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--grey-600);
+}
+
+.spinner {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid rgb(255 255 255 / 45%);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
